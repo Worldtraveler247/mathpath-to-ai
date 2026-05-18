@@ -1,0 +1,67 @@
+---
+status: complete
+videoPending: true
+lastReviewed: 2026-05-18
+---
+
+A **function** is a rule that takes one input and gives back *exactly one* output. That "exactly one" is the defining requirement, and the one beginners forget. If a rule could plausibly produce two different outputs for the same input, it is not a function.
+
+We write a function as
+
+$$
+f(x) = \text{some expression in } x
+$$
+
+and read it as "$f$ of $x$ equals..." The letter $f$ is just a name (you'll see $g$, $h$, $\sigma$, $\text{ReLU}$, and many others). The variable $x$ is the **input** (also called the argument). The expression on the right is the **rule**. The whole thing produces an **output** — the value $f(x)$.
+
+## Evaluating a function
+
+To evaluate $f(x) = 3x + 1$ at $x = 2$, substitute and compute:
+
+$$
+f(2) = 3(2) + 1 = 7
+$$
+
+The output is $7$. We say "$f$ maps $2$ to $7$" and sometimes write $f: 2 \mapsto 7$.
+
+<WorkedExample>
+
+Let $f(x) = x^2 - 4x + 3$. Compute $f(0)$, $f(1)$, and $f(3)$.
+
+$f(0) = 0^2 - 4(0) + 3 = 3$
+
+$f(1) = 1^2 - 4(1) + 3 = 0$
+
+$f(3) = 3^2 - 4(3) + 3 = 0$
+
+Notice that $f(1) = f(3) = 0$. *Different inputs giving the same output is allowed* — that's perfectly fine for a function. What's *not* allowed is the same input giving two outputs.
+
+</WorkedExample>
+
+## Domain and range
+
+The **domain** is the set of all valid inputs — the values you can plug in without breaking the rule (no dividing by zero, no taking the square root of a negative number when working over the real numbers, etc.).
+
+The **range** is the set of all outputs the function actually produces over its domain.
+
+For $f(x) = \dfrac{1}{x - 3}$, the domain is "all real numbers except $3$" (because $x = 3$ would mean dividing by zero). The range is "all real numbers except $0$" (because no value of $x$ makes the fraction equal $0$).
+
+## The vertical line test
+
+The graph of $y = f(x)$ is the set of all points $(x, f(x))$ plotted in the plane. For each $x$ in the domain, you get exactly one $y$ — which is why the **vertical line test** works: if any vertical line crosses the graph more than once, it is not the graph of a function.
+
+A horizontal line *can* cross the graph multiple times. That just means different inputs produce the same output, which is allowed. The vertical line test enforces the "exactly one output per input" rule.
+
+## Why this matters for AI
+
+A neural network is a function. More precisely, it is a *composition* of many simple functions:
+
+$$
+f_{\text{network}}(\mathbf{x}) = f_n\bigl(f_{n-1}\bigl(\dots f_2(f_1(\mathbf{x}))\bigr)\bigr)
+$$
+
+Each layer is a function that takes a vector in and produces a vector out. The activation functions ($\text{ReLU}$, sigmoid, $\tanh$, softmax) are all functions in exactly the sense above — strict input-to-output mappings, no ambiguity. Training a network is the search for the specific $f_1, \dots, f_n$ that map your training inputs as close as possible to the desired outputs.
+
+Even the **loss function** is a function: it takes (predictions, labels) and returns a single number measuring how wrong you are. That number is what gradient descent minimizes.
+
+You will spend the rest of your math life composing, decomposing, and evaluating functions. This lesson is where it starts.

@@ -1,0 +1,74 @@
+---
+status: complete
+videoPending: true
+lastReviewed: 2026-05-18
+---
+
+A **linear equation** in one variable is any equation that can be written in the form $ax + b = 0$, where $a$ and $b$ are real numbers and $a \neq 0$. The defining feature is that the variable $x$ appears only to the first power — no $x^2$, no $\sqrt{x}$, no $\frac{1}{x}$. That single restriction is what makes the equation "linear" and gives it exactly one solution: $x = -\frac{b}{a}$.
+
+Solving a linear equation is mechanical, but the *mechanics* are the same operations you'll perform billions of times in any ML pipeline: add the same thing to both sides, multiply both sides by the same nonzero constant, factor out a common term. Get fluent enough that these moves feel like breathing.
+
+## The general form
+
+The "general form" of a linear equation in one variable is
+
+$$
+ax + b = 0
+$$
+
+To solve, isolate $x$:
+
+1. Subtract $b$ from both sides: $ax = -b$
+2. Divide both sides by $a$ (we know $a \neq 0$): $x = -\dfrac{b}{a}$
+
+That's it. Every single-variable linear equation collapses to this two-step procedure.
+
+## Linear equations in two variables
+
+When the equation has two variables, like $2x + 3y = 12$, you don't get a single answer — you get a **line** of answers. Every $(x, y)$ pair that satisfies the equation lies on a straight line in the plane. We typically rearrange to slope-intercept form:
+
+$$
+y = mx + b
+$$
+
+where $m$ is the slope and $b$ is the y-intercept.
+
+<WorkedExample>
+
+Rearrange $2x + 3y = 12$ into slope-intercept form.
+
+**Step 1.** Move $2x$ to the right side:
+
+$$
+3y = -2x + 12
+$$
+
+**Step 2.** Divide everything by $3$:
+
+$$
+y = -\tfrac{2}{3}x + 4
+$$
+
+So the slope is $m = -\tfrac{2}{3}$ and the y-intercept is $b = 4$. The line passes through $(0, 4)$ and falls by $2$ units for every $3$ units you move right.
+
+</WorkedExample>
+
+## Why this shape is everywhere in ML
+
+The slope-intercept form $y = mx + b$ is the **scalar version of a linear model**. The very first regression model anyone learns — fitting a line through points — has exactly this shape. Generalize $x$ to a vector $\mathbf{x}$, $m$ to a weight vector $\mathbf{w}$, and you get
+
+$$
+y = \mathbf{w} \cdot \mathbf{x} + b
+$$
+
+which is linear regression. Stack a non-linearity on top and you get a single neuron in a neural network. The whole tower of modern deep learning rests on understanding what this two-parameter line *means*.
+
+## The vocabulary that follows you forever
+
+Three terms to internalize now, because every linear-algebra and calculus chapter assumes you already know them cold:
+
+- **Slope** — the rate of change of $y$ with respect to $x$. In calculus, this becomes the *derivative*. In ML, this becomes a gradient component.
+- **Intercept** — the value of $y$ when $x = 0$. In ML, this is the *bias term* $b$ in a neuron.
+- **Solution set** — the collection of all $(x, y)$ that satisfy the equation. In linear algebra, this becomes a *vector space*.
+
+You'll meet all three again in increasingly abstract dress over the next five stages. Recognize them when they reappear.

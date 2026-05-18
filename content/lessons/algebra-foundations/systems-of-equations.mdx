@@ -1,0 +1,107 @@
+---
+status: complete
+videoPending: true
+lastReviewed: 2026-05-18
+---
+
+A **system of linear equations** is two or more linear equations that share variables. You don't solve them in isolation — you find the values that satisfy *all of them simultaneously*. Geometrically, you're finding where the lines (or planes, in higher dimensions) intersect.
+
+The system
+
+$$
+\begin{cases}
+2x + y = 7 \\
+x - y = 2
+\end{cases}
+$$
+
+has a unique solution at $(3, 1)$. Both equations pass through that single point. Try plugging in: $2(3) + 1 = 7$ ✓ and $3 - 1 = 2$ ✓.
+
+## Three possible outcomes
+
+Every linear system falls into exactly one of three buckets:
+
+1. **One unique solution** — the lines cross at a single point
+2. **No solution** — the lines are parallel and never meet
+3. **Infinitely many solutions** — the lines are actually the *same* line written two different ways
+
+Recognizing which case you're in is half the battle. The other half is the arithmetic.
+
+## Method 1: Substitution
+
+Solve one equation for one variable, then substitute that expression into the other.
+
+<WorkedExample>
+
+Solve the system
+
+$$
+\begin{cases}
+y = 2x - 1 \\
+3x + y = 14
+\end{cases}
+$$
+
+**Step 1.** The first equation is already solved for $y$.
+
+**Step 2.** Substitute into the second equation: $3x + (2x - 1) = 14$.
+
+**Step 3.** Simplify: $5x - 1 = 14$, so $5x = 15$, so $x = 3$.
+
+**Step 4.** Back-substitute into the first equation: $y = 2(3) - 1 = 5$.
+
+Solution: $(3, 5)$. Verify: $3(3) + 5 = 14$ ✓.
+
+</WorkedExample>
+
+## Method 2: Elimination
+
+Add or subtract the equations to cancel one variable. Pick coefficients so one of the variables vanishes.
+
+<WorkedExample>
+
+Solve the system
+
+$$
+\begin{cases}
+2x + 3y = 12 \\
+4x - 3y = 6
+\end{cases}
+$$
+
+**Step 1.** Add the two equations. The $+3y$ and $-3y$ cancel: $6x = 18$.
+
+**Step 2.** Solve: $x = 3$.
+
+**Step 3.** Substitute back into the first equation: $2(3) + 3y = 12$, so $3y = 6$, so $y = 2$.
+
+Solution: $(3, 2)$.
+
+</WorkedExample>
+
+## Why this matters for AI
+
+The system above generalizes directly to linear algebra. The system
+
+$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 = b_1 \\
+a_{21}x_1 + a_{22}x_2 = b_2
+\end{cases}
+$$
+
+is exactly the matrix equation
+
+$$
+\mathbf{A}\mathbf{x} = \mathbf{b}
+$$
+
+where $\mathbf{A}$ is a $2 \times 2$ matrix of coefficients, $\mathbf{x}$ is the unknown vector, and $\mathbf{b}$ is the right-hand-side vector. Every linear regression you'll ever fit is this same equation with more rows. The **normal equations** — $\mathbf{A}^T \mathbf{A} \mathbf{x} = \mathbf{A}^T \mathbf{b}$ — are just elimination applied at scale, used to find the best-fit weights in least-squares regression.
+
+Once you see a system as a matrix equation, you've crossed the bridge from algebra into linear algebra. Stage 4 will build heavily on this translation — practice making it now.
+
+## What to watch for
+
+- **Parallel lines** — if elimination produces $0 = 5$ (or any false statement), the lines never intersect and the system has no solution.
+- **Coincident lines** — if elimination produces $0 = 0$ (a tautology), the equations describe the same line, and there are infinitely many solutions.
+- **Bigger systems** — for two variables, both methods are fine. For 8 variables and 8 equations, hand elimination becomes painful and error-prone. That's exactly the problem matrix operations were invented to solve.
